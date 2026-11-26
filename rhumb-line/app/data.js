@@ -16,7 +16,7 @@ export const PANELS = ['log', 'chart', 'chest', 'compass', 'crew', 'letter', 'cu
 // The order the desk suggests (design 4E); the cup stands outside it.
 export const HINT_ORDER = ['log', 'chart', 'chest', 'compass', 'crew', 'letter'];
 // Address of each panel (#crew-list for the crew list); #chart/<origin> opens a leg.
-export const ROUTES = { log: 'log', chart: 'chart', chest: 'chest', compass: 'compass', crew: 'crew-list', letter: 'letter', cup: 'cup' };
+export const ROUTES = { log: 'log', chart: 'chart', chest: 'chest', compass: 'compass', crew: 'crew-list', letter: 'letter', cup: 'cup', about: 'about' };
 // Sea moments behind the porthole, in turn; null is back to the current weather.
 export const MOMENTS = ['cape', 'night', 'homeward', null];
 

@@ -190,6 +190,7 @@ window.RLChart = (function () {
       <li><a class="deskmenu__item" href="#cup" data-object="cup"><span class="deskmenu__name">Coffee cup</span> <span class="deskmenu__hint">Today’s cup, four ways to brew</span></a></li>
       <li class="deskmenu__extra"><button class="deskmenu__item" type="button" data-object="porthole"><span class="deskmenu__name">Porthole</span> <span class="deskmenu__hint">Look out to sea</span></button></li>
       <li class="deskmenu__extra"><button class="deskmenu__item" type="button" data-object="lamp"><span class="deskmenu__name">Oil lamp</span> <span class="deskmenu__hint">Sea sound on or off</span></button></li>
+      <li class="deskmenu__extra"><a class="deskmenu__item" href="#about" data-object="about"><span class="deskmenu__name">About this site</span> <span class="deskmenu__hint">Who made this page, and how</span></a></li>
     </ul>
     <a class="tag deskmenu__cta" href="#crew-list">Take the quiz</a>
   </nav>
@@ -660,6 +661,20 @@ window.RLChart = (function () {
       </ol>
       <p class="cupnote">Treat every number here as a first bearing. Taste, change one thing at a time, and log what you did.</p>
       <p class="panelnext"><a class="tag panelnext__link" data-qa="panel-next" href="#log" data-next="log" data-template="Next: {object}">Next: Ship’s log</a></p>
+    </div>
+  </section>
+
+  <section class="panel" data-qa="panel" data-object="about" id="about" aria-labelledby="about-title">
+    <div class="panel__bar"><button class="panel__close" type="button" data-qa="panel-close"><span class="panel__arrow" aria-hidden="true">←</span> Back to the desk</button></div>
+    <div class="panel__body">
+      <div class="logpage paper">
+        <header class="logpage__head"><p class="loglabel">About this site</p></header>
+        <h2 class="logpage__title" id="about-title" tabindex="-1">A coffee roaster that sails for its beans</h2>
+        <p class="logpage__body">Rhumb Line is a coffee roaster in the harbour town of Merrowick. Every season it sails to six coffee farms and comes home with a wooden sample chest, one slot per farm. Coffee brands love to say they travel for their beans; this one actually sails. The roaster, its name and its site are mine.</p>
+        <p class="logpage__body">You sit at the desk in the ship’s cabin. Click anything on the desk to open it, from the ship’s log and the ocean chart to the sample chest and four questions that find your roast. The part I’d point to is the sea. Its sound is made live in the page, not played from a recording, so the cabin feels like somewhere you are rather than a page you scroll past.</p>
+        <p class="logpage__body">The cabin is drawn live in your browser (with three.js), all hand-coded. The coffee in the cup is a small physics simulation, so it sloshes a beat behind the ship. The sea sound starts only after your first click or key press, and the oil lamp on the desk turns it off.</p>
+        <p class="logpage__body">Want a 3D page like this for your brand? <a class="tag" href="../pricing/?pick=advanced">See prices</a> or write to <a href="mailto:shockingmikedesign@gmail.com">shockingmikedesign@gmail.com</a>.</p>
+      </div>
     </div>
   </section>
 

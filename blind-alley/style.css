@@ -114,6 +114,11 @@ body { color: var(--giay); font-family: "Courier Prime", ui-monospace, monospace
 .hong-nut[hidden] { display: none; }
 .hong-nut:hover { border-color: var(--giay); }
 .hong-nut:focus-visible { outline: 2px solid var(--giay); outline-offset: 2px; }
+/* About this site (#ve-trang) reuses the notice frame above; long enough to scroll on a short phone. Its opener sits in the
+   credit line (.c6-chan), which only takes clicks while it is shown. */
+#ve-trang { overflow-y: auto; }
+#ve-trang a { color: inherit; }
+.c6 .c6-chan.hien .hong-nut { pointer-events: auto; }
 
 #dai { position: fixed; left: 0; right: 0; bottom: 0; height: var(--dai-h); z-index: 10; background: var(--dem);
   opacity: 0; transition: opacity .6s ease .2s; }

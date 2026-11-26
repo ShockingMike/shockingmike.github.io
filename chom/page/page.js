@@ -687,6 +687,24 @@ export function mountPage(rawApi = {}) {
     h('div', { class: 'pg-news__row' }, inkLine(newsInput), newsBtn), newsMsg);
   const toTop = tx('a', 'footer.top', { class: 'pg-foot__top', href: '#pg-top' });
   const swatch = h('canvas', { class: 'pg-foot__art', 'aria-hidden': 'true' });
+  // "Về trang này": khối chữ nằm sẵn trong index.html (#ve-trang) được đưa xuống đây thành một thẻ giấy như thẻ thư, ẩn tới khi
+  // bấm nút cạnh "Về lại mùa xuân"; bấm lại thì gập
+  const veThe = document.getElementById('ve-trang');
+  let veNut = null;
+  if (veThe) {
+    veThe.className = 'pg-foot__in pg-card-paper pg-paint';
+    veThe.hidden = true;
+    const veH = veThe.querySelector('h2'); if (veH) veH.tabIndex = -1;
+    const MO = 'Về trang này', DONG = 'Gập lại';
+    veNut = h('button', { type: 'button', class: 'pg-btn pg-btn--quiet pg-paint', 'aria-expanded': 'false', 'aria-controls': 've-trang' }, MO);
+    veNut.addEventListener('click', () => {
+      const mo = veThe.hidden;
+      veThe.hidden = !mo;
+      veNut.setAttribute('aria-expanded', String(mo));
+      veNut.textContent = mo ? DONG : MO;
+      if (mo && veH) { veH.focus({ preventScroll: true }); veThe.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    });
+  }
   const footer = h('footer', { class: 'pg-sec pg-foot', id: 'letters', 'data-unit': 'footer' },
     h('div', { class: 'pg-foot__in pg-card-paper pg-paint' },
       swatch,
@@ -694,7 +712,8 @@ export function mountPage(rawApi = {}) {
       epigraph('footer'),
       tx('p', 'footer.newsletterBody', { class: 'pg-body' }),
       newsForm),
-    h('div', { class: 'pg-foot__base' }, toTop, tx('p', 'footer.byline', { class: 'pg-byline' })));
+    veThe,
+    h('div', { class: 'pg-foot__base' }, toTop, veNut, tx('p', 'footer.byline', { class: 'pg-byline' })));
 
   tail.append(atelier, blend, order, sampler, footer);
 

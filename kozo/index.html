@@ -157,23 +157,23 @@
   </nav>
   <section class="ch" id="ch-dat" aria-labelledby="ch-dat-h">
     <h2 class="ch-head" id="ch-dat-h" data-copy="s2.head">The site is the brief</h2>
-    <p class="ch-body" id="ch-dat-p" data-copy="s2.body"></p>
+    <p class="ch-body" id="ch-dat-p" data-copy="s2.body">The first weeks are spent walking the site: where the water runs, how deep the frost goes, what the neighbours will not let us cut down. A drawing made before that is guesswork.</p>
   </section>
   <section class="ch" id="ch-da" aria-labelledby="ch-da-h">
     <h2 class="ch-head" id="ch-da-h" data-copy="s3.head">Four hundred years, no mortar</h2>
-    <p class="ch-body" id="ch-da-p" data-copy="s3.body"></p>
+    <p class="ch-body" id="ch-da-p" data-copy="s3.body">The wall batters 18° at the foot and straightens as it rises. Each stone was dressed at the wall, to the gap in front of it. Take one out; nothing else fits.</p>
   </section>
   <section class="ch" id="ch-rung" aria-labelledby="ch-rung-h">
     <h2 class="ch-head" id="ch-rung-h" data-copy="s4.head">Built to move</h2>
-    <p class="ch-body" id="ch-rung-p" data-copy="s4.body"></p>
+    <p class="ch-body" id="ch-rung-p" data-copy="s4.body">No nails. The joints are cut to slip a little, so a shock runs through all of them and the building leans, then comes back. Stiffness would only make it break in one place.</p>
   </section>
   <section class="ch" id="ch-lang" aria-labelledby="ch-lang-h">
     <h2 class="ch-head" id="ch-lang-h" data-copy="s5.head">A wall is a filter</h2>
-    <p class="ch-body" id="ch-lang-p" data-copy="s5.body"></p>
+    <p class="ch-body" id="ch-lang-p" data-copy="s5.body">A washi screen takes the glare out of a room and leaves the light. The paper yellows, tears at a corner, and is replaced every few years. Not every part is meant to last.</p>
   </section>
   <section class="ch" id="ch-viec" aria-labelledby="ch-viec-h">
     <h2 class="ch-head" id="ch-viec-h" data-copy="s6.head">Finished, and in progress</h2>
-    <p class="ch-body" id="ch-viec-p" data-copy="s6.intro"></p>
+    <p class="ch-body" id="ch-viec-p" data-copy="s6.intro">Small buildings, mostly outside the cities. Each one had a constraint we could not design around, so we started there.</p>
     <!-- bản đọc chữ (máy không vẽ được 3D): năm công trình thành danh sách thường; bản 3D dùng thẻ hình vẽ của scene/viec.js -->
     <ul class="viec-doc">
       <li><b>Mulberry House · Village museum · 2019</b>Damp ruins paper. The collection is sealed away; only the gallery sees the sky.</li>
@@ -188,7 +188,15 @@
   <section class="ch ch-lh" id="ch-lienhe" aria-labelledby="ch-lienhe-h" inert>
     <div class="lh-dau" id="lh-dau">
       <h2 class="ch-head" id="ch-lienhe-h" data-copy="s8.head">Send us what you have</h2>
-      <p class="ch-body" id="ch-lienhe-p" data-copy="s8.lead"></p>
+      <p class="ch-body" id="ch-lienhe-p" data-copy="s8.lead">A map, a photograph, the size of the plot. If you do not know what the building is yet, that is normal — say that instead.</p>
+      <!-- about this site: opened and closed by #ve-nut in the footer line (page/chuong.js). Kept in the HTML so it reads without the 3D. -->
+      <div id="lh-ve" hidden>
+        <h2 class="ch-head" id="lh-ve-h" tabindex="-1">About this site: an architecture studio, one chapter per scroll</h2>
+        <p class="ch-body">Studio Kōzō is an architecture studio in Nagano that designs cultural buildings in Japan: museums, tea houses, shrine archives, village halls. Kōzō is Japanese for structure, the part of a building nobody stops to admire. I built the studio and its site from the name up.</p>
+        <p class="ch-body">The site has six chapters, from the ground under a building to the contact form, and one scroll moves you exactly one chapter. The scene changes first, then the words arrive. Most web advice says get visitors to the point faster. For a studio that sells patience, that would tell the wrong story, so here the page sets the pace.</p>
+        <p class="ch-body">Built by hand, each scene is drawn live in your browser (with three.js) rather than played as a video. Sound is optional, and best with headphones. On a device that cannot draw the 3D, the same words open as a plain page you can read top to bottom.</p>
+        <p class="ch-body">Want a whole world like this for your brand? <a href="../pricing/?pick=custom">See prices</a> or write to <a href="mailto:shockingmikedesign@gmail.com">shockingmikedesign@gmail.com</a>.</p>
+      </div>
     </div>
     <form class="lh-dat" id="lh-form" novalidate aria-labelledby="ch-lienhe-h" inert>
       <div class="hang">
@@ -200,7 +208,7 @@
       </div>
       <p class="lh-demo" id="lh-demo" role="status" aria-live="polite" tabindex="-1"></p>
     </form>
-    <p class="ch-chan"><a href="../" data-copy="footer.line">Designed &amp; built by Shocking Mike</a><a class="cta-open" href="../pricing/?pick=custom"><i aria-hidden="true"></i>Open for new projects&nbsp;↗</a><!-- open:v1 --></p>
+    <p class="ch-chan"><a href="../" data-copy="footer.line">Designed &amp; built by Shocking Mike</a><a class="cta-open" id="ve-nut" href="#lh-ve" role="button" aria-expanded="false" aria-controls="lh-ve"><i aria-hidden="true"></i><span>About this site</span></a><a class="cta-open" href="../pricing/?pick=custom"><i aria-hidden="true"></i>Open for new projects&nbsp;↗</a><!-- open:v1 --></p>
   </section>
   <p class="ch-sound" id="ch-sound"><button type="button" class="sound-btn" aria-pressed="false" tabindex="-1"><span data-copy="s1.sound">Sound:</span> <span data-tt data-copy="s1.sound_off">Off</span></button></p>
 </main>

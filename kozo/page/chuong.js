@@ -145,6 +145,29 @@ export function createChuong() {
     if (!sec || !form) return { update() {} };
     let on = false, hien = false, ve = -1, hideT = 0;
     const DEMO = COPY['s8.demo'];
+    // "About this site" (nút #ve-nut ở dòng chân trang): bấm thì khối #lh-ve thay chỗ tiêu đề + dẫn của chương, bấm lại (hoặc Esc,
+    // hoặc rời chương) thì trả lại. Chữ nằm sẵn trong HTML. Điện thoại: khối đứng ngay trên dòng chân trang, form tạm ẩn cho đủ chỗ đọc.
+    const veNut = $('#ve-nut'), veKhoi = $('#lh-ve');
+    const veGoc = [$('#ch-lienhe-h'), $('#ch-lienhe-p')].filter(Boolean);
+    const veChu = veNut && veNut.querySelector('span');
+    const VE_MO = veChu ? veChu.textContent : '', VE_DONG = 'Close';
+    let veMo = false;
+    function veDat(mo, traFocus) {
+      if (!veKhoi || mo === veMo) return;
+      veMo = mo;
+      veKhoi.hidden = !mo;
+      for (const e of veGoc) e.hidden = mo;
+      veNut.setAttribute('aria-expanded', String(mo));
+      if (veChu) veChu.textContent = mo ? VE_DONG : VE_MO;
+      if (!mo) { form.style.visibility = ''; dau.style.maxHeight = ''; dau.style.overflowY = ''; }
+      place();
+      if (mo) { const h = $('#lh-ve-h'); if (h) h.focus({ preventScroll: true }); }
+      else if (traFocus) veNut.focus({ preventScroll: true });
+    }
+    if (veNut && veKhoi) {
+      veNut.addEventListener('click', (e) => { e.preventDefault(); veDat(!veMo, false); });
+      sec.addEventListener('keydown', (e) => { if (veMo && (e.key === 'Escape' || e.key === 'Esc')) { e.preventDefault(); veDat(false, true); } });
+    }
     // tách chữ nhãn / nút thành ô SẴN lúc nạp (lần giải mã đầu khỏi phải tạo cả trăm phần tử trong một khung — cùng cách chữ chương)
     const decs = [...form.querySelectorAll('.nhan, .pick-t')];
     for (const e of decs) prepare(e);
@@ -183,10 +206,33 @@ export function createChuong() {
     function place() {
       if (!on) { DO.typing = false; return; }
       const mob = hep();
+      if (veMo && mob) {
+        // đang đọc "About this site" trên điện thoại: khối đứng trên dòng chân trang, form ẩn tạm, chữ dài quá thì cuộn trong khối
+        const chan = sec.querySelector('.ch-chan');
+        const day = chan ? innerHeight - chan.getBoundingClientRect().top + 18 : 90;
+        form.style.visibility = 'hidden';
+        sec.classList.remove('chat');
+        dau.style.bottom = day + 'px';
+        dau.style.maxHeight = Math.max(160, innerHeight - day - 80) + 'px';
+        dau.style.overflowY = 'auto';
+        DO.typing = false;
+        return;
+      }
+      // máy tính: khối "About this site" dài tới gần đường mặt đất, nên form tạm ẩn khi đang đọc
+      form.style.visibility = veMo ? 'hidden' : '';
       let kb = 0;
       if (mob && vv) kb = Math.max(0, Math.round(innerHeight - (vv.height + vv.offsetTop)));
       const typing = form.contains(document.activeElement) && document.activeElement.tagName === 'INPUT';
-      sec.style.setProperty('--kb', (mob && typing && kb > 60 ? kb : 0) + 'px');
+      // điện thoại: dòng chân trang (Designed & built + hai nút vát góc) cao hơn chỗ CSS chừa dưới form, nên nút Send đè lên nó.
+      // Đo lúc form chưa dời: form lên vừa đủ để hàng cuối (nút Send) đứng trên dòng chân trang, cách 16 px. Đang gõ thì dòng
+      // chân trang đã ẩn (.chat), form theo bàn phím như cũ.
+      let nhuong = 0;
+      const chanEl = sec.querySelector('.ch-chan'), hangEl = form.querySelector('.hang');
+      if (mob && chanEl && hangEl) {
+        sec.style.setProperty('--kb', '0px');
+        nhuong = Math.max(0, Math.round(hangEl.getBoundingClientRect().bottom - chanEl.getBoundingClientRect().top + 16));
+      }
+      sec.style.setProperty('--kb', (mob && typing && kb > 60 ? kb : nhuong) + 'px');
       if (!mob) { dau.style.bottom = ''; sec.classList.remove('chat'); DO.typing = false; return; }
       const ft = form.getBoundingClientRect().top;
       const hb = innerHeight - ft + 26;
@@ -211,6 +257,7 @@ export function createChuong() {
           if (on) { sec.style.visibility = 'visible'; sec.inert = false; place(); vien(); }
           else {
             // rời chương: nhả con trỏ khỏi ô (bàn phím ảo đóng), form trơ ngay; ẩn hẳn sau khi chữ đã mờ đi
+            veDat(false, false);
             if (sec.contains(document.activeElement)) document.activeElement.blur();
             sec.inert = true; form.inert = true;
             hideT = setTimeout(() => { if (!on) sec.style.visibility = 'hidden'; }, 850);

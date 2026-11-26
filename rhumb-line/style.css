@@ -803,3 +803,11 @@ html.desk .byline a { min-height: 32px; font-size: 11.5px; }
   font-family: var(--f-cond); font-size: 13px; letter-spacing: .14em; color: var(--navy); text-decoration: none; }
 .byline a.tag::after { left: -18px; width: 36px; }
 .byline a.tag:hover { text-decoration: none; }
+
+/* Phone and small tablet desk (26/11): the credit and the 'open for new projects' tag no longer fit on the strip under the object
+   bar's icons, so they wrapped up into the icons and onto the bean count. The bar grows by one line: the credit takes the first
+   line under the icons, the tag the second, the bean count keeps the bottom right corner. */
+@media (max-width: 899.98px) {
+  html.desk { --bar-h: calc(110px + env(safe-area-inset-bottom)); }
+  html.desk .byline { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; left: 8px; right: auto; bottom: calc(env(safe-area-inset-bottom) + 2px); text-align: left; }
+}

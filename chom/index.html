@@ -111,22 +111,31 @@ html.is-focus .bottle-hit { cursor: default; }
 <link rel="canonical" href="https://shockingmike.github.io/chom/">
 </head>
 <body>
-<canvas id="scene" aria-label="A painted, living scene of a Hanoi street"></canvas>
+<canvas id="scene" aria-label="Cảnh chuyển động: Hà Nội qua bốn mùa"></canvas>
 <div class="room" aria-hidden="true"></div>
-<button type="button" class="bottle-hit" id="bottle-hit" hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="notes" aria-label="The season's bottle: open its notes"></button>
-<section class="notes" id="notes" role="dialog" aria-modal="false" aria-labelledby="notes-title" hidden>
-  <button type="button" class="notes-close" id="notes-close" aria-label="Close">
+<button type="button" class="bottle-hit" id="bottle-hit" hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="notes" aria-label="Xem chai Xuân: mùi mưa phùn và cành đào"></button>
+<section class="notes" id="notes" role="dialog" aria-modal="false" aria-labelledby="notes-title" lang="vi" hidden>
+  <button type="button" class="notes-close" id="notes-close" aria-label="Đóng phần giới thiệu mùi">
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
   </button>
   <h2 id="notes-title" lang="vi">Xuân</h2>
-  <p class="sub">Spring · sun through drizzle, peach blossom</p>
-  <p class="opener">Spring comes in as drizzle so fine it never quite lands.</p>
+  <p class="sub">Thoảng lên tóc, rồi thôi.</p>
+  <p class="opener">Đào với quất dựng kín hai bên, mưa phùn bay trong nắng.</p>
   <dl>
-    <dt>Top</dt><dd>Dong leaf</dd>
-    <dt>Heart</dt><dd class="heart">Peach blossom</dd>
-    <dt>Base</dt><dd>Damp lime plaster</dd>
+    <dt>Đầu</dt><dd>Lá dong</dd>
+    <dt>Giữa</dt><dd class="heart">Hoa đào</dd>
+    <dt>Cuối</dt><dd>Vữa vôi ẩm</dd>
   </dl>
-  <p class="memory">Peach branches ride home on the backs of motorbikes, through the drizzle. Every doorway smells of wet tile and the dong leaves for New Year cakes.</p>
+  <p class="memory">Hồi bé, bố chở đi sắm cành đào, ngồi sau ôm lấy, to hơn cả mình, giữ cho khỏi quệt xuống đất. Mặt ướt, tay cóng. Cởi áo ra, cổ áo đầy cánh hoa.</p>
+</section>
+<!-- Về trang này: page/page.js chuyển khối này xuống chân trang, thành một thẻ giấy mở bằng nút "Về trang này".
+     Chữ nằm sẵn trong HTML để đọc được cả khi không có cảnh 3D. -->
+<section id="ve-trang" aria-labelledby="ve-trang-h" hidden>
+  <h2 id="ve-trang-h">Về trang này: một con phố Hà Nội đổi mùi theo mùa</h2>
+  <p class="pg-body">Chớm là một xưởng nước hoa nhỏ ở Hà Nội. Mỗi chai mở lại một buổi hồi bé của phố: mưa phùn tháng Hai, sen tháng Sáu, hoa sữa tháng Mười, khói than tháng Mười Hai. Chớm và trang web này do Shocking Mike làm, từ lúc mới chỉ có cái tên. Trang viết bằng tiếng Việt, cho những ai lớn lên ở mấy con phố ấy.</p>
+  <p class="pg-body">Cả trang là một con phố Hà Nội dựng 3D, tô bằng nét cọ vẽ tay trên giấy rồi quét vào máy, cuộn xuống là phố sang mùa. Mùa nào có chai của mùa ấy; bấm vào chai là hiện hương đầu, hương giữa, hương cuối và câu chuyện phía sau. Nước hoa thì không ngửi qua màn hình được, nên con phố phải gợi mùi thay cho cái chai.</p>
+  <p class="pg-body">Trang do Mike tự code, không dùng mẫu có sẵn (con phố dựng bằng three.js). Lúc làm, Mike bắt được một lỗi: tay một cô gái xuyên qua chiếc túi xách, chỉ trong tích tắc. Chẳng ai chỉ ra được chỗ nào sai, nhưng cả con phố sẽ có gì đó giả giả. Giờ có thêm một bước rà lại từng người, từng món đồ, qua từng khung hình.</p>
+  <p class="pg-body">Muốn một trang làm riêng như thế này? <a href="../vi/bang-gia/?pick=custom">Xem bảng giá</a> hoặc gửi email cho Mike: <a href="mailto:shockingmikedesign@gmail.com">shockingmikedesign@gmail.com</a>.</p>
 </section>
 <div class="veil" aria-hidden="true"><i><b id="bar"></b></i></div>
 <div id="dev" hidden></div>

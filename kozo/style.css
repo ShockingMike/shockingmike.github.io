@@ -449,6 +449,10 @@ html.doc .ch-chan { position: static; margin: 56px 0 0; color: var(--ink-2); }
 html.doc .doc-note { margin: 0 0 40px; font-family: var(--mono); font-size: var(--t-s); line-height: 1.6; letter-spacing: 0.04em; color: var(--ink-2); }
 
 .ch-chan a { color: inherit; text-decoration: none; }
+/* main is pointer-events: none over the 3D scene; the footer links of the contact chapter take clicks (the chapter is visibility: hidden / inert whenever it is not on screen) */
+#ch-lienhe .ch-chan a { pointer-events: auto; }
+/* links inside the About this site block (#lh-ve) take the paragraph colour, underlined, like the footer links on hover */
+#lh-ve a { color: inherit; text-underline-offset: 3px; }
 .ch-chan a:hover, .ch-chan a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 
 /* open:v2 — 'open for new projects', cut like the entry buttons (.pick): hairline, chamfered corners, Plex mono caps */

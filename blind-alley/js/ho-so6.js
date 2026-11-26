@@ -1,6 +1,9 @@
 const SVGNS = 'http://www.w3.org/2000/svg';
 const tao = (tag, cls, cha, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (cha) cha.appendChild(e); return e; };
 const thoat = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// About this site: one dialog for the page (#ve-trang), shared by the live case-file scene and its warm-up copy, so the button
+// that opened it is kept here and focus can go back to it whichever copy closes the dialog
+let veNut = null;
 
 export function makeHoSo6(o) {
   const C = o.C, F = C.form;
@@ -37,6 +40,9 @@ export function makeHoSo6(o) {
   { const li = tao('div', 'c6-bia-o', dai); li.setAttribute('role', 'listitem');
     const b = tao('button', 'c6-bia moi', li, `<span class="s1">CASE 107</span> <span class="s3">${thoat(F.nutMo)} <span aria-hidden="true">→</span></span>`); b.type = 'button';
     b.addEventListener('click', () => o.onForm()); }
+  { const li = tao('div', 'c6-bia-o', dai); li.setAttribute('role', 'listitem');
+    const b = tao('button', 'c6-bia moi', li, `<span class="s1">SHOCKING MIKE</span> <span class="s3">About this site <span aria-hidden="true">→</span></span>`); b.type = 'button';
+    b.setAttribute('aria-haspopup', 'dialog'); b.addEventListener('click', () => moVe(b)); }
   dai.querySelectorAll('.c6-bia').forEach((b) => b.addEventListener('focus', () => { if (b.matches(':focus-visible')) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }));
   const the = tao('div', 'c6-the', root); the.setAttribute('role', 'dialog'); the.setAttribute('aria-modal', 'true'); the.tabIndex = -1; the.hidden = true; the.dataset.cuon = '';
   the.setAttribute('aria-labelledby', 'c6-the-so');
@@ -165,7 +171,33 @@ export function makeHoSo6(o) {
       Object.assign(form.style, { left: Math.round((x0 + x1 - w) / 2) + 'px', top: Math.round(y0 + (y1 - y0) * 0.12) + 'px', width: w + 'px', height: '', maxHeight: '' });
     } else Object.assign(form.style, { left: x0 + 'px', top: y0 + 'px', width: (x1 - x0) + 'px', height: '', maxHeight: (y1 - y0) + 'px' });
   }
-  const chan = tao('p', 'c6-chan', root, thoat(C.chan));
+  const chan = tao('p', 'c6-chan', root, `${thoat(C.chan)} <button type="button" class="hong-nut" aria-haspopup="dialog">About this site</button>`);
+  const chanNut = chan.querySelector('button');
+  chanNut.addEventListener('click', (e) => moVe(e.currentTarget));
+  // About this site: the dialog is in index.html (#ve-trang); opening it closes a case card, Esc / Close / a click outside shuts it
+  const ve = document.getElementById('ve-trang'), veDong = ve && ve.querySelector('#ve-trang-dong');
+  function moVe(nut) {
+    if (!ve) return;
+    dongThe(); veNut = nut; ve.hidden = false; ve.scrollTop = 0;
+    if (veDong) veDong.focus({ preventScroll: true });
+  }
+  function dongVe() {
+    if (!ve || ve.hidden) return false;
+    ve.hidden = true;
+    if (veNut && !veNut.closest('[hidden]')) veNut.focus({ preventScroll: true });
+    return true;
+  }
+  if (ve) {
+    if (veDong) veDong.addEventListener('click', dongVe);
+    ve.addEventListener('click', (e) => { if (e.target === ve) dongVe(); });
+    ve.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); dongVe(); return; }
+      if (e.key !== 'Tab') return;
+      const f = [...ve.querySelectorAll('a[href], button')]; if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    });
+  }
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !hien) return;
     if (!form.hidden) { e.preventDefault(); o.onDongForm(); return; }
@@ -174,9 +206,9 @@ export function makeHoSo6(o) {
   let kieuDat = 'may', hien = false, mangO = null, henFocus = false;
   return {
     root,
-    datHien(b) { if (b === hien) return; hien = b; root.classList.toggle('tat', !b); if (!b) { dongThe(); vien.classList.remove('hien'); reI = -1; reMang = false; henFocus = false; } },
+    datHien(b) { if (b === hien) return; hien = b; root.classList.toggle('tat', !b); if (!b) { dongThe(); dongVe(); vien.classList.remove('hien'); reI = -1; reMang = false; henFocus = false; } },
     dangChi: () => hien && (reI >= 0 || reMang),
-    datKieu(k) { kieuDat = k; root.dataset.kieu = k; if (k === 'dt') Object.assign(form.style, { left: '', top: '', width: '', height: '', maxHeight: '' }); },
+    datKieu(k) { kieuDat = k; root.dataset.kieu = k; chanNut.hidden = k === 'dt'; /* phones open About from the case-file strip */ if (k === 'dt') Object.assign(form.style, { left: '', top: '', width: '', height: '', maxHeight: '' }); },
     datCo(k) { root.style.setProperty('--k', k.toFixed(3)); },
     datTap(quads) {
       QUAD = quads;
